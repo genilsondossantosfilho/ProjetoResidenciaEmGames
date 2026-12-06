@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3 uid="uid://cwem4lmxuwij3"]
+
+[ext_resource type="Texture2D" uid="uid://duqkil7lxj6pg" path="res://Assets/cenarios/Cena.jpeg" id="1_6o30j"]
+[ext_resource type="Script" path="res://scripts/jogador.gd" id="2_ba877"]
+[ext_resource type="Texture2D" uid="uid://cbosxpw4t3ckl" path="res://Assets/personagens/Mime.png" id="2_vs23y"]
+[ext_resource type="Texture2D" uid="uid://disolywsj3wqi" path="res://Assets/personagens/alvo1.png" id="4_v1fcq"]
+[ext_resource type="Texture2D" uid="uid://cm0wuod5c3f3" path="res://Assets/cenarios/movel2.png" id="5_w71fd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hjkmm"]
+size = Vector2(79, 174)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fnm6s"]
+size = Vector2(1588, 20)
+
+[node name="Fase1" type="Node2D"]
+
+[node name="cenario" type="Sprite2D" parent="."]
+texture = ExtResource("1_6o30j")
+centered = false
+
+[node name="jogador" type="CharacterBody2D" parent="."]
+position = Vector2(150, 590)
+script = ExtResource("2_ba877")
+
+[node name="visual" type="Sprite2D" parent="jogador"]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_vs23y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="jogador"]
+position = Vector2(-9, 5)
+shape = SubResource("RectangleShape2D_hjkmm")
+
+[node name="chao" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chao"]
+position = Vector2(791, 684)
+shape = SubResource("RectangleShape2D_fnm6s")
+
+[node name="inimigo" type="Sprite2D" parent="."]
+position = Vector2(1393, 551)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("4_v1fcq")
+
+[node name="esconderijo" type="Sprite2D" parent="."]
+position = Vector2(742, 562)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("5_w71fd")
