@@ -1,16 +1,56 @@
-[gd_scene load_steps=8 format=3 uid="uid://cwem4lmxuwij3"]
+[gd_scene load_steps=23 format=3 uid="uid://cwem4lmxuwij3"]
 
 [ext_resource type="Texture2D" uid="uid://duqkil7lxj6pg" path="res://Assets/cenarios/Cena.jpeg" id="1_6o30j"]
 [ext_resource type="Script" path="res://scripts/jogador.gd" id="2_ba877"]
 [ext_resource type="Texture2D" uid="uid://cbosxpw4t3ckl" path="res://Assets/personagens/Mime.png" id="2_vs23y"]
 [ext_resource type="Texture2D" uid="uid://disolywsj3wqi" path="res://Assets/personagens/alvo1.png" id="4_v1fcq"]
 [ext_resource type="Texture2D" uid="uid://cm0wuod5c3f3" path="res://Assets/cenarios/movel2.png" id="5_w71fd"]
+[ext_resource type="Script" path="res://scripts/alvo.gd" id="6_alvo"]
+[ext_resource type="Script" path="res://scripts/esconderijo.gd" id="7_esc"]
+[ext_resource type="Script" path="res://scripts/porta.gd" id="8_porta"]
+[ext_resource type="Script" path="res://scripts/jogo.gd" id="9_jogo"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="10_hud"]
+[ext_resource type="Texture2D" path="res://Assets/cenarios/porta1.png" id="11_porta"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hjkmm"]
 size = Vector2(79, 174)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fnm6s"]
 size = Vector2(1588, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_alvo"]
+size = Vector2(90, 230)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_esc"]
+size = Vector2(300, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_porta"]
+size = Vector2(100, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_parede"]
+size = Vector2(20, 1400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_teto"]
+size = Vector2(1700, 20)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_barra_fundo"]
+bg_color = Color(0, 0, 0, 0.55)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_barra_cheia"]
+bg_color = Color(1, 0.25, 0.2, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [node name="Fase1" type="Node2D"]
 
@@ -21,6 +61,7 @@ centered = false
 [node name="jogador" type="CharacterBody2D" parent="."]
 position = Vector2(150, 590)
 script = ExtResource("2_ba877")
+textura_disfarce = ExtResource("4_v1fcq")
 
 [node name="visual" type="Sprite2D" parent="jogador"]
 scale = Vector2(0.1, 0.1)
@@ -36,12 +77,138 @@ shape = SubResource("RectangleShape2D_hjkmm")
 position = Vector2(791, 684)
 shape = SubResource("RectangleShape2D_fnm6s")
 
-[node name="inimigo" type="Sprite2D" parent="."]
-position = Vector2(1393, 551)
+[node name="paredes" type="StaticBody2D" parent="."]
+
+[node name="esquerda" type="CollisionShape2D" parent="paredes"]
+position = Vector2(20, 336)
+shape = SubResource("RectangleShape2D_parede")
+
+[node name="direita" type="CollisionShape2D" parent="paredes"]
+position = Vector2(1545, 336)
+shape = SubResource("RectangleShape2D_parede")
+
+[node name="teto" type="CollisionShape2D" parent="paredes"]
+position = Vector2(792, -10)
+shape = SubResource("RectangleShape2D_teto")
+
+[node name="alvo" type="CharacterBody2D" parent="."]
+position = Vector2(1200, 551)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_alvo")
+
+[node name="visual" type="Sprite2D" parent="alvo"]
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("4_v1fcq")
 
-[node name="esconderijo" type="Sprite2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="alvo"]
+shape = SubResource("RectangleShape2D_alvo")
+
+[node name="porta" type="Area2D" parent="."]
+position = Vector2(1500, 552)
+script = ExtResource("8_porta")
+
+[node name="visual" type="Sprite2D" parent="porta"]
+scale = Vector2(0.095, 0.095)
+texture = ExtResource("11_porta")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="porta"]
+shape = SubResource("RectangleShape2D_porta")
+
+[node name="esconderijo" type="Area2D" parent="."]
 position = Vector2(742, 562)
+script = ExtResource("7_esc")
+
+[node name="visual" type="Sprite2D" parent="esconderijo"]
 scale = Vector2(0.15, 0.15)
 texture = ExtResource("5_w71fd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="esconderijo"]
+shape = SubResource("RectangleShape2D_esc")
+
+[node name="Jogo" type="Node" parent="."]
+script = ExtResource("9_jogo")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("10_hud")
+
+[node name="BarraSuspeita" type="ProgressBar" parent="HUD"]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 324.0
+offset_bottom = 46.0
+step = 0.1
+show_percentage = false
+theme_override_styles/background = SubResource("StyleBoxFlat_barra_fundo")
+theme_override_styles/fill = SubResource("StyleBoxFlat_barra_cheia")
+
+[node name="Mensagem" type="Label" parent="HUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -600.0
+offset_top = 70.0
+offset_right = 600.0
+offset_bottom = 120.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="TelaGameOver" type="Control" parent="HUD"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Fundo" type="ColorRect" parent="HUD/TelaGameOver"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="Centro" type="CenterContainer" parent="HUD/TelaGameOver"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Caixa" type="VBoxContainer" parent="HUD/TelaGameOver/Centro"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Titulo" type="Label" parent="HUD/TelaGameOver/Centro/Caixa"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.12, 0.18, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 120
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="Detalhe" type="Label" parent="HUD/TelaGameOver/Centro/Caixa"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 34
+text = "Você foi detectado pelo alvo!"
+horizontal_alignment = 1
+
+[node name="Dica" type="Label" parent="HUD/TelaGameOver/Centro/Caixa"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_font_sizes/font_size = 28
+text = "Pressione ENTER, ESPAÇO ou toque para tentar de novo"
+horizontal_alignment = 1
